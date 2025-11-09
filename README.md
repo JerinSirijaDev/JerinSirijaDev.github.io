@@ -1,2 +1,3 @@
 # JerinSirijaDev.github.io
-My personal creative portfolio site.
+Personal portfolio site.
+Always work in progress.
