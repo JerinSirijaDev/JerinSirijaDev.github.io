@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Jerin Sirija Journal</title>
+    <link>https://jerinsirijadev.github.io/journal.html</link>
+    <description>Notes, reviews, and loose thoughts by Jerin Sirija.</description>
+    <language>en-us</language>
+  <item>
+    <title>Something is taking shape</title>
+    <link>https://jerinsirijadev.github.io/journal/entries/something-is-taking-shape.html</link>
+    <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/something-is-taking-shape.html</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+    <description>Notes on learning, noticing, and making.</description>
+  </item>
+  </channel>
+</rss>

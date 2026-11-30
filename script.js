@@ -97,22 +97,34 @@ if (lightbox && artworkButtons.length > 0) {
 
     const caption = front.querySelector('figcaption');
     if (caption) {
-      caption.addEventListener('click', (event) => {
+      caption.addEventListener('pointerdown', (event) => {
+        event.preventDefault();
         event.stopPropagation();
         piece.classList.add('is-flipped');
       });
     }
 
-    back.addEventListener('click', (event) => {
-      if (!event.target.closest('.piece-back-actions')) {
-        event.stopPropagation();
-        piece.classList.remove('is-flipped');
-      }
-    });
+    piece.addEventListener('pointerdown', (event) => {
+      if (!piece.classList.contains('is-flipped')) return;
+      if (event.target.closest('.piece-back-actions')) return;
 
-    back.querySelector('.piece-flip-back').addEventListener('click', () => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
       piece.classList.remove('is-flipped');
-    });
+    }, true);
+
+    back.addEventListener('pointerdown', (event) => {
+      if (event.target.closest('.piece-back-actions')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      piece.classList.remove('is-flipped');
+    }, true);
+
+    back.querySelector('.piece-flip-back').addEventListener('pointerdown', (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      piece.classList.remove('is-flipped');
+    }, true);
 
     back.querySelector('.piece-full-view').addEventListener('click', () => {
       showArtwork(index);

@@ -17,3 +17,20 @@ Each page has the same navigation, so visitors can move between sections directl
 1. Put the image in `assets/`.
 2. Add a `<figure class="piece">` to the gallery in `gallery.html`, following an existing artwork entry.
 3. Use the same image path in the thumbnail `src` and the button's `data-full`, then update `data-title`, `data-alt`, and the caption.
+
+## Writing journal entries
+
+Add a Markdown file under `journal/content/` using this format:
+
+```markdown
+---
+title: Entry title
+date: 2026-12-01
+summary: Short description used by the journal cards and RSS feed.
+draft: false
+---
+
+Your article text goes here.
+```
+
+Use `draft: true` to hide an entry without deleting it. Push the Markdown file to `main`; GitHub Actions rebuilds the Journal page, creates an article page, and updates `feed.xml`.
