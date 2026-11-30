@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Art Gallery — Jerin Sirija</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Digital paintings and sketches by Jerin Sirija.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-gallery">
+<div class="grain" aria-hidden="true"></div><div class="fireflies" id="fireflies" aria-hidden="true"></div>
+<nav class="site-nav" aria-label="Site pages">
+  <a class="nav-link" href="index.html" data-preview-kind="home" data-preview-kicker="HOME" data-preview-title="Home" data-preview-description="Digital illustration and creative projects.">Home</a>
+  <a class="nav-link" href="about.html" data-preview-kind="about" data-preview-kicker="ABOUT" data-preview-title="A little about me" data-preview-description="Digital illustrator · MSc Computer Science.">About</a>
+  <a class="nav-link" href="gallery.html" aria-current="page" data-preview-kind="art" data-preview-kicker="ART" data-preview-title="Things I’ve painted" data-preview-description="Digital paintings, gathered in one place.">Art</a>
+  <a class="nav-link" href="journal.html" data-preview-kind="journal" data-preview-kicker="JOURNAL" data-preview-title="Loose thoughts" data-preview-description="Notes, reviews, and things in progress.">Journal</a>
+  <a class="nav-link" href="projects.html" data-preview-kind="projects" data-preview-kicker="PROJECTS" data-preview-title="Things I’ve built" data-preview-description="Games, tools, and experiments in code.">Projects</a>
+  <aside class="nav-preview" aria-hidden="true" data-kind="art">
+
+    <div class="nav-preview-visual">
+      <div class="preview-scene scene-home"><img src="assets/Waiting for someone.jpg" alt=""></div>
+      <div class="preview-scene scene-about"><div class="preview-note"><span class="preview-note-kicker">ARTIST / DEVELOPER</span><strong>Jerin<br>Sirija</strong><span class="preview-note-footer">MSc Computer Science</span></div></div>
+      <div class="preview-scene scene-art"><div class="preview-artworks"><img src="assets/Do you remember that day.jpg" alt=""><img src="assets/lady with umbrella.png" alt=""><img src="assets/Pond and mountain.jpg" alt=""></div></div>
+      <div class="preview-scene scene-journal"><div class="preview-page"><span>Loose thoughts</span><i></i><i></i><i></i><i></i><small>notes from the margins</small></div></div>
+      <div class="preview-scene scene-projects"><div class="preview-projects" aria-hidden="true"><strong class="project-code">&lt;/&gt;</strong><span class="project-mark project-mark-one"></span><span class="project-mark project-mark-two"></span><span class="project-mark project-mark-three"></span><span class="project-line project-line-one"></span><span class="project-line project-line-two"></span><span class="project-node project-node-one"></span><span class="project-node project-node-two"></span></div></div>
+    </div>
+    <div class="nav-preview-caption"><strong class="nav-preview-title">Things I’ve painted</strong><p class="nav-preview-description">Digital paintings, gathered in one place.</p></div>
+  </aside>
+</nav>
+<main class="page-main">
+  <header class="page-intro"><span class="page-kicker">The art</span><h1>Things I’ve painted.</h1><p>Most of these began as a feeling. The title is my best attempt at explaining it afterward.</p></header>
+  <div class="gallery" aria-label="Artwork gallery">
+    <figure class="piece piece-landscape-wide"><button class="piece-open" type="button" data-full="assets/Waiting for someone.jpg" data-title="Waiting for someone" data-alt="Silhouette seated before a sunset window overlooking the sea"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Waiting for someone.jpg" alt="Silhouette seated before a sunset window overlooking the sea" loading="lazy"></span></button><figcaption><div class="title">Waiting for someone</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-portrait-tall"><button class="piece-open" type="button" data-full="assets/Do you remember that day.jpg" data-title="Do you remember that day?" data-alt="A couple sits on a bridge railing at sunset, holding hands, dragonflies over the water below"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Do you remember that day.jpg" alt="A couple sits on a bridge railing at sunset, holding hands, dragonflies over the water below" loading="lazy"></span></button><figcaption><div class="title">Do you remember that day?</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-portrait-tall"><button class="piece-open" type="button" data-full="assets/lady with umbrella.png" data-title="Lady with umbrella" data-alt="A woman in a blue dress holds a clear umbrella against a magenta sunset sky"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/lady with umbrella.png" alt="A woman in a blue dress holds a clear umbrella against a magenta sunset sky" loading="lazy"></span></button><figcaption><div class="title">Lady with umbrella</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-portrait"><button class="piece-open" type="button" data-full="assets/Buildings, Sea and Sky.jpg" data-title="Buildings, Sea and Sky" data-alt="A lit skyscraper skyline reflected in dark water under a pastel evening sky"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Buildings, Sea and Sky.jpg" alt="A lit skyscraper skyline reflected in dark water under a pastel evening sky" loading="lazy"></span></button><figcaption><div class="title">Buildings, Sea and Sky</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-landscape-extra"><button class="piece-open" type="button" data-full="assets/Early morning.jpg" data-title="Early morning" data-alt="A silhouetted figure meditates before a window looking out at the sea and a paper plane in the sky"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Early morning.jpg" alt="A silhouetted figure meditates before a window looking out at the sea and a paper plane in the sky" loading="lazy"></span></button><figcaption><div class="title">Early morning</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-landscape"><button class="piece-open" type="button" data-full="assets/Pond and mountain.jpg" data-title="Pond and mountain" data-alt="A calm mountain pond with wildflowers along the bank at dusk"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Pond and mountain.jpg" alt="A calm mountain pond with wildflowers along the bank at dusk" loading="lazy"></span></button><figcaption><div class="title">Pond and mountain</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-square-portrait"><button class="piece-open" type="button" data-full="assets/Dreamy Vibe.jpg" data-title="Dreamy Vibe" data-alt="A golden hillside landscape opening onto a distant misty lake"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Dreamy Vibe.jpg" alt="A golden hillside landscape opening onto a distant misty lake" loading="lazy"></span></button><figcaption><div class="title">Dreamy Vibe</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-square-portrait"><button class="piece-open" type="button" data-full="assets/Laughter of innocent.jpg" data-title="Laughter of innocent" data-alt="Portrait of a laughing child, close up"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Laughter of innocent.jpg" alt="Portrait of a laughing child, close up" loading="lazy"></span></button><figcaption><div class="title">Laughter of innocent</div><span class="meta">Digital painting</span></figcaption></figure>
+    <figure class="piece piece-portrait-three-four"><button class="piece-open" type="button" data-full="assets/Ladybw.jpg" data-title="Lady, bw" data-alt="Grayscale sketch portrait of a woman in profile"><span class="tape" aria-hidden="true"></span><span class="frame"><img src="assets/Ladybw.jpg" alt="Grayscale sketch portrait of a woman in profile" loading="lazy"></span></button><figcaption><div class="title">Lady, bw</div><span class="meta">Sketch</span></figcaption></figure>
+  </div>
+</main>
+<dialog class="lightbox" id="lightbox" aria-label="Artwork viewer">
+  <button class="close" id="lightboxClose" type="button" aria-label="Close artwork viewer">Close <span aria-hidden="true">×</span></button>
+  <div class="lightbox-controls"><button id="lightboxPrevious" type="button" aria-label="Previous artwork">←</button><button id="lightboxNext" type="button" aria-label="Next artwork">→</button></div>
+  <img id="lightboxImg" src="" alt="">
+  <div class="cap" id="lightboxCap"></div>
+</dialog>
+<footer class="site-footer"><a class="footer-sign" href="index.html">Jerin Sirija</a><div class="foot-row"><span>© 2026, made with GitHub Pages</span><a href="https://github.com/JerinSirijaDev" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></footer>
+<script src="script.js" defer></script>
+</body>
+</html>
