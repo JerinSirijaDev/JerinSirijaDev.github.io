@@ -344,7 +344,7 @@ dialog.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 
 
 /* ---------- journal ---------- */
 .journal-grid{
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.6rem;
+  display:grid; grid-template-columns:1fr; gap:1.6rem;
   margin-top:1rem;
 }
 .entry{
