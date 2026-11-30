@@ -6,6 +6,13 @@
     <description>Notes, reviews, and loose thoughts by Jerin Sirija.</description>
     <language>en-us</language>
   <item>
+    <title>Testing</title>
+    <link>https://jerinsirijadev.github.io/journal/entries/teston.html</link>
+    <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/teston.html</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+    <description>Testing the journal entry</description>
+  </item>
+  <item>
     <title>Something is taking shape</title>
     <link>https://jerinsirijadev.github.io/journal/entries/something-is-taking-shape.html</link>
     <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/something-is-taking-shape.html</guid>
