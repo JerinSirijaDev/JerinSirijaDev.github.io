@@ -312,7 +312,7 @@ section{
   font-family:var(--display); font-size:1.3rem; color:#181512; line-height:1.1;
 }
 .piece figcaption .meta{
-  font-family:var(--art-meta); font-size:0.68rem; font-weight:600; letter-spacing:0.08em; color:#25211c;
+  font-family:var(--art-meta); font-size:0.58rem; font-weight:600; letter-spacing:0.08em; color:#706b63;
   text-transform:uppercase; margin-top:0.25rem; display:block;
 }
 
