@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 from datetime import datetime
 from email.utils import format_datetime
-from html import escape
-from html import unescape
+from html import escape, unescape
 import json
 from pathlib import Path
 import re
@@ -166,7 +165,6 @@ def build_article(entry):
     page = page.replace('href="gallery.html"', 'href="../../gallery.html"')
     page = page.replace('href="journal.html"', 'href="../../journal.html"')
     page = page.replace('href="projects.html"', 'href="../../projects.html"')
-    page = page.replace('src="assets/', 'src="../../assets/')
     page = page.replace('src="gallery/artworks/', 'src="../../gallery/artworks/')
     page = page.replace('href="styles.css"', 'href="../../styles.css"')
     page = page.replace('src="script.js"', 'src="../../script.js"')

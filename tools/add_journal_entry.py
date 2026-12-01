@@ -79,8 +79,33 @@ class JournalEntryCreator:
 
         actions = ttk.Frame(main)
         actions.grid(row=5, column=0, sticky="ew", pady=(16, 0))
-        ttk.Button(actions, text="Create journal entry", command=self.create_entry).pack(
-            side="right"
+        actions.columnconfigure(1, weight=1)
+        ttk.Button(
+            actions,
+            text="Rebuild journal locally",
+            command=self.rebuild_journal,
+        ).grid(row=0, column=0, sticky="w")
+        ttk.Button(actions, text="Create journal entry", command=self.create_entry).grid(
+            row=0, column=1, sticky="e"
+        )
+
+    def rebuild_journal(self):
+        try:
+            result = subprocess.run(
+                [sys.executable, str(BUILD_SCRIPT)],
+                cwd=ROOT,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        except subprocess.CalledProcessError as error:
+            details = error.stderr or error.stdout or str(error)
+            messagebox.showerror("Journal rebuild failed", details)
+            return
+
+        messagebox.showinfo(
+            "Journal rebuilt",
+            result.stdout.strip() or "The local journal pages and RSS feed were rebuilt.",
         )
 
     def create_entry(self):
