@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Add Artwork
-Comment=Upload artwork and rebuild the gallery
-Exec="/home/jerry/Jerin-PC/5 SOFTWARE_DEV/Programming Files/JerinSirijaDev.github.io/tools/run_add_artwork.sh"
-Icon=applications-graphics
-Terminal=false
-Categories=Graphics;
