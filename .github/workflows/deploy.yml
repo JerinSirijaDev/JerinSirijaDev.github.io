@@ -1,4 +1,4 @@
-name: Build and deploy journal
+name: Build and deploy site
 
 on:
   push:
@@ -31,6 +31,9 @@ jobs:
 
       - name: Build journal
         run: python3 tools/build_journal.py
+
+      - name: Build gallery
+        run: python3 tools/build_gallery.py
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

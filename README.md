@@ -14,9 +14,31 @@ Each page has the same navigation, so visitors can move between sections directl
 
 ## Adding artwork
 
-1. Put the image in `assets/`.
-2. Add a `<figure class="piece">` to the gallery in `gallery.html`, following an existing artwork entry.
-3. Use the same image path in the thumbnail `src` and the button's `data-full`, then update `data-title`, `data-alt`, and the caption.
+Run the local uploader:
+
+```bash
+python3 tools/add_artwork.py
+```
+
+Choose the image, enter the title, art type, alt text, layout, publish order, and backside description, then select Create artwork. The tool copies the image into `assets/gallery/`, creates `gallery/content/<slug>.md`, and rebuilds `gallery.html`.
+
+The generated Markdown format is:
+
+```markdown
+---
+title: "Artwork title"
+image: "assets/gallery/artwork-title.jpg"
+type: "Digital painting"
+alt: "A short description of the artwork"
+layout: "landscape-wide"
+draft: false
+order: 10
+---
+
+The description shown on the back of the artwork card.
+```
+
+Push the image and Markdown file to `main`; GitHub Actions rebuilds the gallery. Use `draft: true` to keep an artwork unpublished.
 
 ## Writing journal entries
 

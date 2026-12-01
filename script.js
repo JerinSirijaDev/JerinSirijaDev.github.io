@@ -88,6 +88,7 @@ if (lightbox && artworkButtons.length > 0) {
         <button type="button" class="piece-flip-back">Back</button>
         <button type="button" class="piece-full-view">View full size</button>
       </div>`;
+    back.querySelector('.piece-note').textContent = button.dataset.description || '';
     inner.appendChild(back);
 
     button.addEventListener('click', () => {
