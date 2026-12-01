@@ -1,6 +1,7 @@
 const fireflyLayer = document.getElementById('fireflies');
 
 const siteNav = document.querySelector('.site-nav');
+let cursorTrailCanvas = null;
 
 if (siteNav) {
   const navPreview = siteNav.querySelector('.nav-preview');
@@ -34,6 +35,7 @@ if (siteNav) {
 
 if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const trailCanvas = document.createElement('canvas');
+  cursorTrailCanvas = trailCanvas;
   trailCanvas.className = 'cursor-firefly-trail';
   trailCanvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(trailCanvas);
@@ -211,6 +213,7 @@ if (lightbox && artworkButtons.length > 0) {
 
     button.addEventListener('click', () => {
       showArtwork(index);
+      if (cursorTrailCanvas) lightbox.appendChild(cursorTrailCanvas);
       lightbox.showModal();
     });
 
@@ -225,7 +228,7 @@ if (lightbox && artworkButtons.length > 0) {
 
     piece.addEventListener('pointerdown', (event) => {
       if (!piece.classList.contains('is-flipped')) return;
-      if (event.target.closest('.piece-back-actions')) return;
+      if (event.target.closest('.piece-back-actions, .piece-note')) return;
 
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -233,7 +236,7 @@ if (lightbox && artworkButtons.length > 0) {
     }, true);
 
     back.addEventListener('pointerdown', (event) => {
-      if (event.target.closest('.piece-back-actions')) return;
+      if (event.target.closest('.piece-back-actions, .piece-note')) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       piece.classList.remove('is-flipped');
@@ -247,6 +250,7 @@ if (lightbox && artworkButtons.length > 0) {
 
     back.querySelector('.piece-full-view').addEventListener('click', () => {
       showArtwork(index);
+      if (cursorTrailCanvas) lightbox.appendChild(cursorTrailCanvas);
       lightbox.showModal();
     });
   });
@@ -259,6 +263,7 @@ if (lightbox && artworkButtons.length > 0) {
   });
   lightbox.addEventListener('close', () => {
     lightboxImage.src = '';
+    if (cursorTrailCanvas) document.body.appendChild(cursorTrailCanvas);
   });
   lightbox.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowLeft') showArtwork(activeArtwork - 1);
