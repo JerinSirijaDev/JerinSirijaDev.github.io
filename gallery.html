@@ -45,11 +45,15 @@
     <figure class="piece piece-portrait-three-four"><button class="piece-open" type="button" data-full="gallery/artworks/Ladybw.jpg" data-title="Lady, bw" data-alt="Grayscale sketch portrait of a woman in profile" data-description="A grayscale profile study where the absence of color leaves room for line, gesture, and the quiet weight of expression." data-tool=""><span class="tape" aria-hidden="true"></span><span class="frame"><img src="gallery/artworks/Ladybw.jpg" alt="Grayscale sketch portrait of a woman in profile" loading="lazy"></span></button><figcaption><div class="title">Lady, bw</div><span class="meta">Sketch</span></figcaption></figure>
   </div>
 </main>
-<dialog class="lightbox" id="lightbox" aria-label="Artwork viewer">
-  <button class="close" id="lightboxClose" type="button" aria-label="Close artwork viewer">Close <span aria-hidden="true">×</span></button>
+<dialog class="lightbox" id="lightbox" aria-label="Artwork and description viewer">
+  <button class="close" id="lightboxClose" type="button" aria-label="Close viewer">Close <span aria-hidden="true">×</span></button>
   <div class="lightbox-controls"><button id="lightboxPrevious" type="button" aria-label="Previous artwork">←</button><button id="lightboxNext" type="button" aria-label="Next artwork">→</button></div>
   <img id="lightboxImg" src="" alt="">
   <div class="cap" id="lightboxCap"></div>
+  <article class="lightbox-description" id="lightboxDescription" hidden>
+    <h2 id="lightboxDescriptionTitle"></h2>
+    <p id="lightboxDescriptionText"></p>
+  </article>
 </dialog>
 <footer class="site-footer"><div class="foot-row"><span>© 2026 · By reading this, you agree to give me all of your wealth.</span></div></footer>
 <script src="script.js" defer></script>

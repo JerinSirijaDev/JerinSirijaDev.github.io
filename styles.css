@@ -281,7 +281,7 @@ a:focus-visible, button:focus-visible{
 .piece-front{position:relative;z-index:1;background:#e7e1d2;padding:.6rem .6rem 1rem;border:1px solid rgba(36,29,19,.22);box-shadow:0 14px 30px rgba(0,0,0,.35);}
 .piece-back{position:absolute;inset:0;display:flex;flex-direction:column;padding:1rem;border:1px solid rgba(255,255,255,.12);background:#4b4b48;color:#f0e6d2;transform:rotateY(180deg);box-shadow:0 14px 30px rgba(0,0,0,.45);pointer-events:none;}
 .piece-back h3{font:700 1.35rem/1.1 var(--display);margin-bottom:.75rem;color:#f5eee0;text-shadow:0 2px 4px rgba(0,0,0,.75);}
-.piece-note{flex:1 1 0;min-height:0;width:100%;margin:0;padding:.75rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.48);color:#2b2721;font:0.9rem/1.6 var(--body);}
+.piece-note{appearance:none;flex:1 1 0;min-height:0;width:100%;margin:0;padding:.75rem;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:0;text-align:left;background:rgba(255,255,255,.48);color:#2b2721;font:0.9rem/1.6 var(--body);}
 .piece-medium{display:flex;flex:none;align-items:center;gap:.55rem;margin-top:.7rem;color:#f0e6d2;font:.72rem var(--art-meta);}
 .piece-medium[hidden]{display:none;}
 .piece-medium-icon{display:inline-flex;width:1.35rem;height:1.35rem;flex:none;}
@@ -347,6 +347,12 @@ dialog.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 
 .lightbox .lightbox-controls button{font-size:1.2rem;}
 .lightbox .lightbox-controls button:hover,.lightbox .close:hover{border-color:var(--ember);color:var(--ember);}
 .lightbox .cap{bottom:1.3rem;}
+.lightbox [hidden]{display:none;}
+.lightbox-description{width:min(760px,calc(100vw - 2rem));max-height:calc(100vh - 7rem);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:clamp(1.4rem,5vw,3rem);background:#d2d0c8;color:#2b2721;border-left:3px solid var(--dusk);box-shadow:0 14px 30px rgba(0,0,0,.45);}
+.lightbox-description h2{margin-bottom:1.2rem;color:#242018;font:700 clamp(2rem,6vw,3.2rem)/1 var(--display);}
+.lightbox-description p{font:1.05rem/1.85 var(--body);white-space:pre-wrap;overflow-wrap:anywhere;}
+.lightbox.is-description{overflow-y:auto;}
+.lightbox.is-description .cursor-firefly-trail{position:fixed;}
 
 /* ---------- journal ---------- */
 .journal-grid{

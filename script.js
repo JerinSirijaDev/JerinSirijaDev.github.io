@@ -155,14 +155,36 @@ const artworkButtons = [...document.querySelectorAll('.piece-open')];
 if (lightbox && artworkButtons.length > 0) {
   const lightboxImage = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCap');
+  const lightboxControls = lightbox.querySelector('.lightbox-controls');
+  const descriptionView = document.getElementById('lightboxDescription');
+  const descriptionTitle = document.getElementById('lightboxDescriptionTitle');
+  const descriptionText = document.getElementById('lightboxDescriptionText');
   let activeArtwork = 0;
 
   function showArtwork(index) {
     activeArtwork = (index + artworkButtons.length) % artworkButtons.length;
     const artwork = artworkButtons[activeArtwork];
+    lightbox.classList.remove('is-description');
+    lightboxImage.hidden = false;
+    lightboxCaption.hidden = false;
+    lightboxControls.hidden = false;
+    descriptionView.hidden = true;
     lightboxImage.src = artwork.dataset.full;
     lightboxImage.alt = artwork.dataset.alt;
     lightboxCaption.textContent = artwork.dataset.title;
+  }
+
+  function showDescription(index) {
+    const artwork = artworkButtons[index];
+    lightbox.classList.add('is-description');
+    lightboxImage.hidden = true;
+    lightboxCaption.hidden = true;
+    lightboxControls.hidden = true;
+    descriptionView.hidden = false;
+    descriptionTitle.textContent = artwork.dataset.title;
+    descriptionText.textContent = artwork.dataset.description || '';
+    if (cursorTrailCanvas) lightbox.appendChild(cursorTrailCanvas);
+    lightbox.showModal();
   }
 
   artworkButtons.forEach((button, index) => {
@@ -183,7 +205,7 @@ if (lightbox && artworkButtons.length > 0) {
     back.className = 'piece-back';
     back.innerHTML = `
       <h3>${button.dataset.title}</h3>
-      <p class="piece-note"></p>
+      <button type="button" class="piece-note"></button>
       <div class="piece-medium" hidden>
         <span class="piece-medium-icon" aria-hidden="true"></span>
         <span class="piece-medium-text"></span>
@@ -192,7 +214,9 @@ if (lightbox && artworkButtons.length > 0) {
         <button type="button" class="piece-flip-back">Back</button>
         <button type="button" class="piece-full-view">View full size</button>
       </div>`;
-    back.querySelector('.piece-note').textContent = button.dataset.description || '';
+    const pieceNote = back.querySelector('.piece-note');
+    pieceNote.textContent = button.dataset.description || '';
+    pieceNote.setAttribute('aria-label', `Read the full description for ${button.dataset.title}`);
     const tool = button.dataset.tool?.trim();
     if (tool) {
       const medium = back.querySelector('.piece-medium');
@@ -225,6 +249,10 @@ if (lightbox && artworkButtons.length > 0) {
         piece.classList.add('is-flipped');
       });
     }
+
+    pieceNote.addEventListener('click', () => {
+      showDescription(index);
+    });
 
     piece.addEventListener('pointerdown', (event) => {
       if (!piece.classList.contains('is-flipped')) return;
@@ -263,9 +291,15 @@ if (lightbox && artworkButtons.length > 0) {
   });
   lightbox.addEventListener('close', () => {
     lightboxImage.src = '';
+    lightbox.classList.remove('is-description');
+    lightboxImage.hidden = false;
+    lightboxCaption.hidden = false;
+    lightboxControls.hidden = false;
+    descriptionView.hidden = true;
     if (cursorTrailCanvas) document.body.appendChild(cursorTrailCanvas);
   });
   lightbox.addEventListener('keydown', (event) => {
+    if (lightbox.classList.contains('is-description')) return;
     if (event.key === 'ArrowLeft') showArtwork(activeArtwork - 1);
     if (event.key === 'ArrowRight') showArtwork(activeArtwork + 1);
   });
