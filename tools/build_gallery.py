@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTENT_DIR = ROOT / "gallery" / "content"
+CONTENT_DIR = ROOT / "gallery" / "art-metadata"
 GALLERY_PATH = ROOT / "gallery.html"
 
 LAYOUTS = {

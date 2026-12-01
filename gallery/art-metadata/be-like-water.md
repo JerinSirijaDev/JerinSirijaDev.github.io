@@ -1,6 +1,6 @@
 ---
 title: "Be like Water"
-image: "assets/gallery/be-like-water.jpg"
+image: "gallery/artworks/be-like-water.jpg"
 type: "Pencil Sketch"
 alt: "Be like Water"
 layout: "portrait"

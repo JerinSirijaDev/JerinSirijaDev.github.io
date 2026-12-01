@@ -32,6 +32,104 @@ if (siteNav) {
   });
 }
 
+if (window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const trailCanvas = document.createElement('canvas');
+  trailCanvas.className = 'cursor-firefly-trail';
+  trailCanvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(trailCanvas);
+
+  const trailContext = trailCanvas.getContext('2d');
+  const pointer = { x: -100, y: -100, visible: false, lastMoveAt: 0 };
+  const trail = [];
+  const blinkPhase = Math.random() * 3000;
+
+  function resizeTrailCanvas() {
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    trailCanvas.width = Math.round(window.innerWidth * scale);
+    trailCanvas.height = Math.round(window.innerHeight * scale);
+    trailCanvas.style.width = `${window.innerWidth}px`;
+    trailCanvas.style.height = `${window.innerHeight}px`;
+    trailContext.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
+  resizeTrailCanvas();
+  window.addEventListener('resize', resizeTrailCanvas);
+
+  window.addEventListener('pointermove', (event) => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.visible = true;
+    pointer.lastMoveAt = performance.now();
+    trail.push({ x: pointer.x, y: pointer.y, life: 1 });
+    if (trail.length > 32) trail.shift();
+  });
+
+  document.addEventListener('pointerleave', () => {
+    pointer.visible = false;
+  });
+
+  function drawCursorFirefly(now) {
+    trailContext.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    if (trail.length > 1) {
+      trailContext.save();
+      trailContext.lineCap = 'round';
+      trailContext.lineJoin = 'round';
+
+      for (let index = 1; index < trail.length; index += 1) {
+        const current = trail[index];
+        const previous = trail[index - 1];
+        current.life -= 0.028;
+
+        if (current.life <= 0) continue;
+
+        trailContext.beginPath();
+        trailContext.moveTo(previous.x, previous.y);
+        trailContext.quadraticCurveTo(
+          (previous.x + current.x) / 2,
+          (previous.y + current.y) / 2 + Math.sin(index * 0.8) * 2,
+          current.x,
+          current.y,
+        );
+        trailContext.strokeStyle = `rgba(232, 161, 60, ${current.life * 0.55})`;
+        trailContext.lineWidth = 1 + current.life * 1.4;
+        trailContext.shadowColor = 'rgba(232, 161, 60, 0.9)';
+        trailContext.shadowBlur = 7;
+        trailContext.stroke();
+      }
+
+      trailContext.restore();
+    }
+
+    while (trail.length > 0 && trail[0].life <= 0) trail.shift();
+
+    if (pointer.visible) {
+      const stationary = now - pointer.lastMoveAt > 120;
+      let glowOpacity = 0.9;
+      if (stationary) {
+        const glowCycle = ((now + blinkPhase) % 3000) / 3000;
+        glowOpacity = glowCycle < 0.5
+          ? 0.15 + glowCycle * 2 * 0.75
+          : 0.9 - (glowCycle - 0.5) * 2 * 0.75;
+      }
+
+      trailContext.save();
+      trailContext.beginPath();
+      trailContext.arc(pointer.x, pointer.y, 3.3, 0, Math.PI * 2);
+      trailContext.fillStyle = `rgba(232, 161, 60, ${glowOpacity})`;
+      trailContext.shadowColor = `rgba(232, 161, 60, ${glowOpacity * 0.7})`;
+      trailContext.shadowBlur = 6;
+      trailContext.fill();
+      trailContext.restore();
+    }
+
+    window.requestAnimationFrame(drawCursorFirefly);
+  }
+
+  window.requestAnimationFrame(drawCursorFirefly);
+}
+
 if (fireflyLayer && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const fireflyCount = window.innerWidth < 700 ? 10 : 18;
 

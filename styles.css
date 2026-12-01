@@ -35,22 +35,35 @@ body.page-projects{
   background-attachment:fixed;
 }
 body.page-about{
-  background-image:linear-gradient(rgba(23,19,15,.68),rgba(23,19,15,.82)),url("assets/Pond and mountain.jpg");
+  background-image:linear-gradient(rgba(23,19,15,.68),rgba(23,19,15,.82)),url("gallery/artworks/Pond and mountain.jpg");
 }
 body.page-gallery{
-  background-image:linear-gradient(rgba(23,19,15,.74),rgba(23,19,15,.88)),url("assets/Early morning.jpg");
+  background-image:linear-gradient(rgba(23,19,15,.74),rgba(23,19,15,.88)),url("gallery/artworks/Early morning.jpg");
 }
 body.page-journal{
-  background-image:linear-gradient(rgba(23,19,15,.68),rgba(23,19,15,.82)),url("assets/Dreamy Vibe.jpg");
+  background-image:linear-gradient(rgba(23,19,15,.68),rgba(23,19,15,.82)),url("gallery/artworks/Dreamy Vibe.jpg");
 }
 body.page-projects{
-  background-image:linear-gradient(rgba(23,19,15,.72),rgba(23,19,15,.86)),url("assets/Buildings, Sea and Sky.jpg");
+  background-image:linear-gradient(rgba(23,19,15,.72),rgba(23,19,15,.86)),url("gallery/artworks/Buildings, Sea and Sky.jpg");
 }
 a{color:inherit;}
 img{display:block; max-width:100%;}
 
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important; scroll-behavior:auto !important;}
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference){
+  *, *::before, *::after{cursor:none !important;}
+}
+
+.cursor-firefly-trail{
+  position:fixed;
+  inset:0;
+  z-index:75;
+  width:100%;
+  height:100%;
+  pointer-events:none;
 }
 
 ::selection{ background:var(--ember); color:var(--ink); }
@@ -88,7 +101,7 @@ a:focus-visible, button:focus-visible{
 }
 .nav-link{
   position:relative;z-index:1;display:block;padding:0.35rem 0;
-  color:var(--fog);font-family:'Fredoka','Segoe UI',sans-serif;font-size:0.75rem;text-align:right;
+  color:var(--fog);font-family:var(--mono);font-size:0.75rem;text-align:right;
   text-decoration:none;white-space:nowrap;transform-origin:right center;
   transition:color .2s ease,transform .2s ease;
 }
@@ -257,6 +270,15 @@ section{
 .about-card .sign{
   font-family:var(--display); font-size:1.6rem; color:var(--ember-dim); margin-top:1.4rem;
 }
+.about-github-button{
+  display:inline-grid; place-items:center; width:40px; height:40px;
+  border:1px solid var(--line); border-radius:4px;
+  color:var(--ember); background:rgba(23,19,15,.35); text-decoration:none;
+  transition:border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.about-github-button:hover,
+.about-github-button:focus-visible{transform:translateY(-2px);border-color:var(--ember);background:rgba(232,161,60,.06);}
+.about-github-button .github-icon{width:1.15rem;height:1.15rem;}
 
 /* ---------- gallery ---------- */
 .gallery{
@@ -381,9 +403,39 @@ dialog.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 
 .workbench-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.6rem; margin-bottom:1rem; }
 .workbench-head h3{ font-family:var(--display); font-size:1.7rem; color:var(--paper); }
 .workbench-head span{ font-family:var(--mono); font-size:0.68rem; color:var(--teal); text-transform:uppercase; letter-spacing:0.08em; }
-.game-frame{ border-radius:6px; overflow-x:auto; overflow-y:hidden; border:1px solid var(--line); background:#0a0908; }
-.game-frame iframe{width:100%;min-width:0;height:clamp(480px,72vh,760px);border:none;display:block;}
 .project-note{ margin-top:1rem; color:var(--fog); font-size:0.92rem; max-width:60ch; }
+.game-play-button{
+  display:inline-flex; align-items:center; gap:.7rem; margin-top:1.4rem;
+  min-height:48px; padding:.72rem 1.1rem;
+  border:1px solid rgba(232,161,60,.72); border-radius:4px;
+  background:var(--ember); color:var(--ink);
+  font:700 .78rem var(--mono); text-transform:uppercase; letter-spacing:.08em;
+  text-decoration:none; box-shadow:0 8px 18px rgba(232,161,60,.18), inset 0 1px rgba(255,255,255,.35);
+  transition:transform .18s ease, filter .18s ease, box-shadow .18s ease;
+}
+.game-play-button:hover,
+.game-play-button:focus-visible{
+  transform:translateY(-2px); filter:brightness(1.08);
+  box-shadow:0 12px 24px rgba(232,161,60,.28), inset 0 1px rgba(255,255,255,.42);
+}
+.game-play-button:active{ transform:translateY(1px); }
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem;}
+.project-actions .game-play-button{margin-top:0;}
+.project-repo-button{
+  display:inline-flex;align-items:center;gap:.7rem;min-height:48px;padding:.72rem 1.1rem;
+  border:1px solid var(--line);border-radius:4px;background:rgba(23,19,15,.35);
+  color:var(--paper);font:700 .78rem var(--mono);text-transform:uppercase;letter-spacing:.08em;
+  text-decoration:none;transition:border-color .18s ease,color .18s ease,transform .18s ease,background .18s ease;
+}
+.github-icon{width:1.15rem;height:1.15rem;flex:none;color:var(--ember);}
+.project-repo-button:hover,
+.project-repo-button:focus-visible{transform:translateY(-2px);border-color:var(--ember);color:var(--ember);background:rgba(232,161,60,.06);}
+.project-repo-button:active{transform:translateY(1px);}
+.game-play-icon{
+  width:0; height:0;
+  border-top:7px solid transparent; border-bottom:7px solid transparent;
+  border-left:11px solid currentColor;
+}
 
 .projects-more{
   margin-top:1.6rem; border:1px dashed var(--line); border-radius:6px; padding:1.6rem;
@@ -395,7 +447,6 @@ dialog.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 
   border-top:1px solid var(--line); padding:2rem clamp(1.2rem,6vw,4.5rem) 2.5rem;
   display:flex; flex-direction:column; gap:1.6rem;
 }
-.footer-sign{font-family:var(--display);font-size:2rem;color:var(--ember);text-decoration:none;}
 .foot-row{
   display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem;
   font-family:var(--mono); font-size:0.75rem; color:var(--fog); letter-spacing:0.04em;

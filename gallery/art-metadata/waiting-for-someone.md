@@ -1,6 +1,6 @@
 ---
 title: "Waiting for someone"
-image: "assets/Waiting for someone.jpg"
+image: "gallery/artworks/Waiting for someone.jpg"
 type: "Digital painting"
 alt: "Silhouette seated before a sunset window overlooking the sea"
 layout: "landscape-wide"

@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.py[cod]
+tools/run_add_artwork.sh
+tools/Add Artwork.desktop

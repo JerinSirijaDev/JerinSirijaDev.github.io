@@ -1,6 +1,6 @@
 ---
 title: "Do you remember that day?"
-image: "assets/Do you remember that day.jpg"
+image: "gallery/artworks/Do you remember that day.jpg"
 type: "Digital painting"
 alt: "A couple sits on a bridge railing at sunset, holding hands, dragonflies over the water below"
 layout: "portrait-tall"

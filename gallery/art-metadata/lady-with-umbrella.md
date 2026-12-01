@@ -1,6 +1,6 @@
 ---
 title: "Lady with umbrella"
-image: "assets/lady with umbrella.png"
+image: "gallery/artworks/lady with umbrella.png"
 type: "Digital painting"
 alt: "A woman in a blue dress holds a clear umbrella against a magenta sunset sky"
 layout: "portrait-tall"

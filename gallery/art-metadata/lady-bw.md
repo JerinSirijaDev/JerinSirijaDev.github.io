@@ -1,6 +1,6 @@
 ---
 title: "Lady, bw"
-image: "assets/Ladybw.jpg"
+image: "gallery/artworks/Ladybw.jpg"
 type: "Sketch"
 alt: "Grayscale sketch portrait of a woman in profile"
 layout: "portrait-three-four"

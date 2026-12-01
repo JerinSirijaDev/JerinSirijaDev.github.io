@@ -9,8 +9,8 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 ROOT = Path(__file__).resolve().parent.parent
-GALLERY_CONTENT_DIR = ROOT / "gallery" / "content"
-GALLERY_ASSET_DIR = ROOT / "assets" / "gallery"
+GALLERY_METADATA_DIR = ROOT / "gallery" / "art-metadata"
+GALLERY_ASSET_DIR = ROOT / "gallery" / "artworks"
 BUILD_SCRIPT = ROOT / "tools" / "build_gallery.py"
 
 LAYOUTS = (
@@ -161,7 +161,7 @@ class ArtworkUploader:
             messagebox.showerror("Invalid title", "The title does not produce a usable filename.")
             return
 
-        GALLERY_CONTENT_DIR.mkdir(parents=True, exist_ok=True)
+        GALLERY_METADATA_DIR.mkdir(parents=True, exist_ok=True)
         GALLERY_ASSET_DIR.mkdir(parents=True, exist_ok=True)
 
         extension = self.selected_image.suffix.lower()
@@ -170,7 +170,7 @@ class ArtworkUploader:
             return
 
         image_destination = GALLERY_ASSET_DIR / f"{slug}{extension}"
-        metadata_destination = GALLERY_CONTENT_DIR / f"{slug}.md"
+        metadata_destination = GALLERY_METADATA_DIR / f"{slug}.md"
 
         if image_destination.exists():
             messagebox.showerror("Duplicate artwork", f"Image already exists: {image_destination.name}")

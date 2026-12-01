@@ -1,6 +1,6 @@
 ---
 title: "Early morning"
-image: "assets/Early morning.jpg"
+image: "gallery/artworks/Early morning.jpg"
 type: "Digital painting"
 alt: "A silhouetted figure meditates before a window looking out at the sea and a paper plane in the sky"
 layout: "landscape-extra"

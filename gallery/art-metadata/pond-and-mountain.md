@@ -1,6 +1,6 @@
 ---
 title: "Pond and mountain"
-image: "assets/Pond and mountain.jpg"
+image: "gallery/artworks/Pond and mountain.jpg"
 type: "Digital painting"
 alt: "A calm mountain pond with wildflowers along the bank at dusk"
 layout: "landscape"

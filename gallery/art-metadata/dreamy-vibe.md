@@ -1,6 +1,6 @@
 ---
 title: "Dreamy Vibe"
-image: "assets/Dreamy Vibe.jpg"
+image: "gallery/artworks/Dreamy Vibe.jpg"
 type: "Digital painting"
 alt: "A golden hillside landscape opening onto a distant misty lake"
 layout: "square-portrait"

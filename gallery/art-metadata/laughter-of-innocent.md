@@ -1,6 +1,6 @@
 ---
 title: "Laughter of innocent"
-image: "assets/Laughter of innocent.jpg"
+image: "gallery/artworks/Laughter of innocent.jpg"
 type: "Digital painting"
 alt: "Portrait of a laughing child, close up"
 layout: "square-portrait"

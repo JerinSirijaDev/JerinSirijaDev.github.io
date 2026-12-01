@@ -1,6 +1,6 @@
 ---
 title: "Buildings, Sea and Sky"
-image: "assets/Buildings, Sea and Sky.jpg"
+image: "gallery/artworks/Buildings, Sea and Sky.jpg"
 type: "Digital painting"
 alt: "A lit skyscraper skyline reflected in dark water under a pastel evening sky"
 layout: "portrait"
