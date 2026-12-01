@@ -78,6 +78,7 @@ def load_artworks():
             "title": metadata["title"],
             "image": metadata["image"].replace("\\", "/"),
             "type": metadata["type"],
+            "tool": metadata.get("tool", "").strip(),
             "alt": metadata["alt"],
             "layout": layout,
             "description": description,
@@ -92,12 +93,13 @@ def artwork_card(artwork):
     art_type = escape(artwork["type"])
     alt = escape(artwork["alt"], quote=True)
     description = escape(artwork["description"], quote=True)
+    tool = escape(artwork["tool"], quote=True)
     image = escape(artwork["image"], quote=True)
 
     return (
         f'<figure class="piece piece-{artwork["layout"]}">'
         f'<button class="piece-open" type="button" data-full="{image}" data-title="{title}" '
-        f'data-alt="{alt}" data-description="{description}">'
+        f'data-alt="{alt}" data-description="{description}" data-tool="{tool}">'
         '<span class="tape" aria-hidden="true"></span>'
         f'<span class="frame"><img src="{image}" alt="{alt}" loading="lazy"></span>'
         '</button>'

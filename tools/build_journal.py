@@ -2,8 +2,11 @@
 from datetime import datetime
 from email.utils import format_datetime
 from html import escape
+from html import unescape
+import json
 from pathlib import Path
 import re
+from urllib.parse import urljoin
 
 from markdown import markdown
 
@@ -25,7 +28,15 @@ def parse_frontmatter(text):
         if ":" not in line:
             continue
         key, value = line.split(":", 1)
-        metadata[key.strip()] = value.strip().strip("'\"")
+        value = value.strip()
+        if value.startswith('"') and value.endswith('"'):
+            try:
+                value = json.loads(value)
+            except json.JSONDecodeError:
+                value = value.strip('"')
+        else:
+            value = value.strip("'")
+        metadata[key.strip()] = value
 
     required = ("title", "date", "summary")
     missing = [key for key in required if not metadata.get(key)]
@@ -169,6 +180,28 @@ def build_feed(entries):
         pub_date = format_datetime(entry["date_object"].replace(hour=12))
         description = escape(entry["summary"])
         title = escape(entry["title"])
+        feed_body = "\n".join(line.rstrip() for line in entry["body"].splitlines())
+        content = markdown(
+            feed_body,
+            extensions=["extra", "sane_lists"],
+            output_format="html5",
+        )
+        content_base_url = url
+
+        def absolutize_media_url(match):
+            attribute, quote, value = match.groups()
+            decoded_value = unescape(value)
+            if re.match(r"^(?:[a-z][a-z0-9+.-]*:|//)", decoded_value, re.IGNORECASE):
+                return match.group(0)
+            absolute_url = urljoin(content_base_url, decoded_value)
+            return f'{attribute}={quote}{escape(absolute_url, quote=True)}{quote}'
+
+        content = re.sub(
+            r"""(src|href)=(["'])(.*?)\2""",
+            absolutize_media_url,
+            content,
+            flags=re.IGNORECASE,
+        )
         items.append(
             "  <item>\n"
             f"    <title>{title}</title>\n"
@@ -176,12 +209,13 @@ def build_feed(entries):
             f"    <guid isPermaLink=\"true\">{escape(url)}</guid>\n"
             f"    <pubDate>{pub_date}</pubDate>\n"
             f"    <description>{description}</description>\n"
+            f"    <content:encoded>{escape(content)}</content:encoded>\n"
             "  </item>"
         )
 
     feed = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0">\n'
+        '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">\n'
         '  <channel>\n'
         '    <title>Jerin Sirija Journal</title>\n'
         f'    <link>{SITE_URL}/journal.html</link>\n'

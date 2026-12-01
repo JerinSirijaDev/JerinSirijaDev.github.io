@@ -1,5 +1,7 @@
 .venv/
 __pycache__/
 *.py[cod]
-tools/run_add_artwork.sh
-tools/Add Artwork.desktop
+/run_add_artwork.sh
+/Add Artwork.desktop
+/run_add_journal.sh
+/Add Journal.desktop

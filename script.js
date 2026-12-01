@@ -182,11 +182,31 @@ if (lightbox && artworkButtons.length > 0) {
     back.innerHTML = `
       <h3>${button.dataset.title}</h3>
       <p class="piece-note"></p>
+      <div class="piece-medium" hidden>
+        <span class="piece-medium-icon" aria-hidden="true"></span>
+        <span class="piece-medium-text"></span>
+      </div>
       <div class="piece-back-actions">
         <button type="button" class="piece-flip-back">Back</button>
         <button type="button" class="piece-full-view">View full size</button>
       </div>`;
     back.querySelector('.piece-note').textContent = button.dataset.description || '';
+    const tool = button.dataset.tool?.trim();
+    if (tool) {
+      const medium = back.querySelector('.piece-medium');
+      const icon = back.querySelector('.piece-medium-icon');
+      const toolKey = tool.toLowerCase();
+      const toolIcons = {
+        krita: '<img src="gallery/icons/krita.png" alt="">',
+        photoshop: '<img src="gallery/icons/photoshop.jpg" alt="">',
+        'ibis paint': '<img src="gallery/icons/ibis-paint-x.jpg" alt="">',
+        other: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20h1.2a2.8 2.8 0 0 0 2.1-4.7 1.2 1.2 0 0 1 .9-2h1.3A4.5 4.5 0 0 0 22 10.8C22 5.9 17.5 2 12 2Zm-5 11a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg>',
+      };
+      const iconKey = Object.hasOwn(toolIcons, toolKey) ? toolKey : 'other';
+      icon.innerHTML = toolIcons[iconKey];
+      back.querySelector('.piece-medium-text').textContent = tool;
+      medium.hidden = false;
+    }
     inner.appendChild(back);
 
     button.addEventListener('click', () => {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Jerin Sirija Journal</title>
     <link>https://jerinsirijadev.github.io/journal.html</link>
@@ -11,6 +11,32 @@
     <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/first-journal-entry.html</guid>
     <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
     <description>After building and testing this is the first entry.</description>
+    <content:encoded>&lt;p&gt;It worked. Finally my first journal entry.
+Hopefully first of many.
+It&#x27;s 1:45am right now. I am happy and tired.
+Neeed Sleeep!
+Thankyou for being here.&lt;/p&gt;</content:encoded>
+  </item>
+  <item>
+    <title>testing for media support</title>
+    <link>https://jerinsirijadev.github.io/journal/entries/media_test.html</link>
+    <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/media_test.html</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+    <description>After building and testing this is the first entry.</description>
+    <content:encoded>&lt;p&gt;Hello&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Wasssaaap&quot; src=&quot;https://jerinsirijadev.github.io/journal/media/sup-bro.png&quot;&gt;&lt;/p&gt;
+&lt;p&gt;fingers crossed...&lt;/p&gt;
+&lt;p&gt;&lt;img alt=&quot;Happp..happy..haaaappyy&quot; src=&quot;https://jerinsirijadev.github.io/journal/media/giphy.gif&quot;&gt;&lt;/p&gt;</content:encoded>
+  </item>
+  <item>
+    <title>checking to see if it works</title>
+    <link>https://jerinsirijadev.github.io/journal/entries/checking-to-see-if-it-works.html</link>
+    <guid isPermaLink="true">https://jerinsirijadev.github.io/journal/entries/checking-to-see-if-it-works.html</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 -0000</pubDate>
+    <description>testing</description>
+    <content:encoded>&lt;h2&gt;what is going on.&lt;/h2&gt;
+&lt;p&gt;this is an emergency
+&lt;img alt=&quot;laying down&quot; src=&quot;https://jerinsirijadev.github.io/journal/media/sup-bro.png&quot;&gt;&lt;/p&gt;</content:encoded>
   </item>
   </channel>
 </rss>
