@@ -459,8 +459,8 @@ dialog.lightbox img{display:block;width:auto;height:auto;max-width:calc(100vw - 
   .piece-landscape-wide,
   .piece-landscape-extra,
   .piece-landscape{grid-column:span 1;}
-  .site-nav{top:auto;right:50%;bottom:.8rem;transform:translateX(50%);flex-direction:row;align-items:center;justify-content:center;gap:clamp(.65rem,3vw,1.2rem);width:max-content;max-width:calc(100vw - 1rem);padding:.35rem .6rem;background:rgba(23,19,15,.78);backdrop-filter:blur(6px);}
-  .nav-link{font-size:.62rem;padding:.3rem 0;}
+  .site-nav{top:auto;right:50%;bottom:.8rem;transform:translateX(50%);flex-direction:row;align-items:center;justify-content:center;gap:clamp(.55rem,2.7vw,1rem);width:max-content;max-width:calc(100vw - .75rem);padding:.55rem .8rem;background:rgba(23,19,15,.84);backdrop-filter:blur(6px);}
+  .nav-link{font-size:.72rem;padding:.45rem 0;}
   .nav-preview{display:none;}
   .page-main{padding-right:1.2rem;padding-bottom:5rem;}
   .hero-content{padding-bottom:4rem;}
