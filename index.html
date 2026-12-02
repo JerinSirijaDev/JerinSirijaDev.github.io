@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Illustration and small creations by Jerin Sirija.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,21 +15,21 @@
 
 <nav class="site-nav" aria-label="Site pages">
   <a class="nav-link" href="index.html" aria-current="page" data-preview-kind="home" data-preview-title="Home" data-preview-description="Illustrations and creative projects.">Home</a>
-  <a class="nav-link" href="about.html" data-preview-kind="about" data-preview-title="A little about me" data-preview-description="Illustrator · MSc Computer Science.">About</a>
   <a class="nav-link" href="gallery.html" data-preview-kind="art" data-preview-title="Things I’ve painted" data-preview-description="Paintings, gathered in one place.">Art</a>
-  <a class="nav-link" href="journal.html" data-preview-kind="journal" data-preview-title="Loose thoughts" data-preview-description="Notes, reviews, and things in progress.">Journal</a>
   <a class="nav-link" href="projects.html" data-preview-kind="projects" data-preview-title="Things I’ve built" data-preview-description="Games, tools, and experiments in code.">Projects</a>
-  <aside class="nav-preview" aria-hidden="true" data-kind="home">
+  <a class="nav-link" href="journal.html" data-preview-kind="journal" data-preview-title="Loose thoughts" data-preview-description="Notes, reviews, and things in progress.">Journal</a>
+  <a class="nav-link" href="about.html" data-preview-kind="about" data-preview-title="A little about me" data-preview-description="Illustrator · MSc Computer Science.">About</a>
+  <div class="nav-preview" aria-hidden="true" data-kind="home">
 
     <div class="nav-preview-visual">
       <div class="preview-scene scene-home"><img src="gallery/artworks/Waiting for someone.jpg" alt=""></div>
-      <div class="preview-scene scene-about"><div class="preview-note"><span class="preview-note-kicker">ARTIST / DEVELOPER</span><strong>Jerin<br>Sirija</strong><span class="preview-note-footer">MSc Computer Science</span></div></div>
+      <div class="preview-scene scene-about"><div class="preview-note"><span class="preview-note-kicker">A little about me</span><dl class="preview-note-answers"><div><dt>Who is this person?</dt></div><div><dt>Where is he from?</dt></div><div><dt>How can you reach him?</dt></div></dl></div></div>
       <div class="preview-scene scene-art"><div class="preview-artworks"><img src="gallery/artworks/Do you remember that day.jpg" alt=""><img src="gallery/artworks/lady with umbrella.png" alt=""><img src="gallery/artworks/Pond and mountain.jpg" alt=""></div></div>
-      <div class="preview-scene scene-journal"><div class="preview-page"><span>Loose thoughts</span><i></i><i></i><i></i><i></i><small>notes from the margins</small></div></div>
-      <div class="preview-scene scene-projects"><div class="preview-projects" aria-hidden="true"><strong class="project-code">&lt;/&gt;</strong><span class="project-mark project-mark-one"></span><span class="project-mark project-mark-two"></span><span class="project-mark project-mark-three"></span><span class="project-line project-line-one"></span><span class="project-line project-line-two"></span><span class="project-node project-node-one"></span><span class="project-node project-node-two"></span></div></div>
+      <div class="preview-scene scene-journal"><div class="preview-page"><span class="preview-page-title">Loose thoughts</span><ul class="preview-entry-list"><li><span>Testing XML</span><span>12.01</span></li><li><span>Test 6 serious talk</span><span>12.01</span></li><li><span>First Journal Entry</span><span>12.01</span></li></ul></div></div>
+      <div class="preview-scene scene-projects"><div class="preview-projects" aria-hidden="true"><span class="terminal-dots"><i></i><i></i><i></i></span><img class="nasa-mark" src="gallery/icons/nasa-logo.svg" alt="NASA"><div class="terminal-output"><span class="terminal-muted">$ echo "brute forcing mainframe"</span><span><b class="terminal-prompt">$</b> echo "hacking mainframe"</span><span class="terminal-loading"><b>LOADING</b><span class="terminal-loading-track"><i class="terminal-loading-bar"></i></span><b class="terminal-loading-percent"></b></span><span class="terminal-accent">MAINFRAME HACKED <i class="terminal-cursor"></i></span></div></div></div>
     </div>
     <div class="nav-preview-caption"><strong class="nav-preview-title">Home</strong><p class="nav-preview-description">Illustrations and creative projects.</p></div>
-  </aside>
+  </div>
 </nav>
 
 <main>
