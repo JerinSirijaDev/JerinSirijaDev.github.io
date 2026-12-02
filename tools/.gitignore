@@ -5,3 +5,5 @@ __pycache__/
 /Add Artwork.desktop
 /run_add_journal.sh
 /Add Journal.desktop
+/run_add_project.sh
+/Add Project.desktop

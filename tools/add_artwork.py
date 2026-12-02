@@ -8,7 +8,12 @@ import sys
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
-from PIL import Image, ImageOps, ImageTk
+from PIL import Image, ImageOps
+
+try:
+    from PIL import ImageTk
+except ImportError:
+    ImageTk = None
 
 ROOT = Path(__file__).resolve().parent.parent
 GALLERY_METADATA_DIR = ROOT / "gallery" / "art-metadata"
@@ -214,6 +219,11 @@ class ArtworkUploader:
         self.queue_label.configure(
             text=f"{len(self.image_queue)} image{'s' if len(self.image_queue) != 1 else ''} in queue"
         )
+        if ImageTk is None:
+            self.preview_photo = None
+            self.preview_label.configure(image="", text="Preview unavailable")
+            return
+
         try:
             with Image.open(path) as source:
                 image = ImageOps.exif_transpose(source)

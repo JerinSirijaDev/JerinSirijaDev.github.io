@@ -7,29 +7,69 @@ if (siteNav) {
   const navPreview = siteNav.querySelector('.nav-preview');
   const previewTitle = navPreview.querySelector('.nav-preview-title');
   const previewDescription = navPreview.querySelector('.nav-preview-description');
+  let previewHideTimeout;
 
   function showNavPreview(link) {
+    window.clearTimeout(previewHideTimeout);
     navPreview.classList.remove('is-visible');
     navPreview.dataset.kind = link.dataset.previewKind;
+    navPreview.setAttribute('aria-hidden', 'false');
     previewTitle.textContent = link.dataset.previewTitle;
     previewDescription.textContent = link.dataset.previewDescription;
     requestAnimationFrame(() => navPreview.classList.add('is-visible'));
   }
 
   function hideNavPreview() {
+    window.clearTimeout(previewHideTimeout);
     navPreview.classList.remove('is-visible');
+    navPreview.setAttribute('aria-hidden', 'true');
   }
 
   siteNav.querySelectorAll('.nav-link').forEach((link) => {
     link.addEventListener('pointerenter', () => showNavPreview(link));
+    link.addEventListener('pointerleave', hideNavPreview);
     link.addEventListener('focus', () => showNavPreview(link));
   });
 
   siteNav.addEventListener('pointerleave', () => {
-    if (!siteNav.contains(document.activeElement)) hideNavPreview();
+    if (siteNav.contains(document.activeElement)) return;
+    previewHideTimeout = window.setTimeout(() => {
+      if (!siteNav.matches(':hover') && !siteNav.contains(document.activeElement)) hideNavPreview();
+    }, 300);
   });
   siteNav.addEventListener('focusout', (event) => {
     if (!siteNav.contains(event.relatedTarget) && !siteNav.matches(':hover')) hideNavPreview();
+  });
+}
+
+const journalEntries = [...document.querySelectorAll('.journal-grid .entry')];
+
+journalEntries.forEach((entry) => {
+  const link = entry.querySelector('h2 a');
+  if (!link) return;
+
+  entry.setAttribute('role', 'link');
+  entry.setAttribute('tabindex', '0');
+  entry.setAttribute('aria-label', `Open journal entry: ${link.textContent.trim()}`);
+
+  entry.addEventListener('click', () => {
+    window.location.href = link.href;
+  });
+  entry.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      window.location.href = link.href;
+    }
+  });
+});
+
+const openJournalArticle = document.querySelector('.journal-article');
+
+if (openJournalArticle) {
+  document.addEventListener('click', (event) => {
+    if (!openJournalArticle.contains(event.target) && !event.target.closest('.site-nav')) {
+      window.location.href = '../../journal.html';
+    }
   });
 }
 

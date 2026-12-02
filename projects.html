@@ -6,40 +6,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Small software projects and experiments by Jerin Sirija.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-projects">
 <div class="grain" aria-hidden="true"></div><div class="fireflies" id="fireflies" aria-hidden="true"></div>
 <nav class="site-nav" aria-label="Site pages">
   <a class="nav-link" href="index.html" data-preview-kind="home" data-preview-title="Home" data-preview-description="Illustration and creative projects.">Home</a>
-  <a class="nav-link" href="about.html" data-preview-kind="about" data-preview-title="A little about me" data-preview-description="Illustrator · MSc Computer Science.">About</a>
   <a class="nav-link" href="gallery.html" data-preview-kind="art" data-preview-title="Things I’ve painted" data-preview-description="Paintings, gathered in one place.">Art</a>
-  <a class="nav-link" href="journal.html" data-preview-kind="journal" data-preview-title="Loose thoughts" data-preview-description="Notes, reviews, and things in progress.">Journal</a>
   <a class="nav-link" href="projects.html" aria-current="page" data-preview-kind="projects" data-preview-title="Things I’ve built" data-preview-description="Games, tools, and experiments in code.">Projects</a>
-  <aside class="nav-preview" aria-hidden="true" data-kind="projects">
+  <a class="nav-link" href="journal.html" data-preview-kind="journal" data-preview-title="Loose thoughts" data-preview-description="Notes, reviews, and things in progress.">Journal</a>
+  <a class="nav-link" href="about.html" data-preview-kind="about" data-preview-title="A little about me" data-preview-description="Illustrator · MSc Computer Science.">About</a>
+  <div class="nav-preview" aria-hidden="true" data-kind="projects">
 
     <div class="nav-preview-visual">
       <div class="preview-scene scene-home"><img src="gallery/artworks/Waiting for someone.jpg" alt=""></div>
-      <div class="preview-scene scene-about"><div class="preview-note"><span class="preview-note-kicker">ARTIST / DEVELOPER</span><strong>Jerin<br>Sirija</strong><span class="preview-note-footer">MSc Computer Science</span></div></div>
+      <div class="preview-scene scene-about"><div class="preview-note"><span class="preview-note-kicker">A little about me</span><dl class="preview-note-answers"><div><dt>Who is this person?</dt></div><div><dt>Where is he from?</dt></div><div><dt>How can you reach him?</dt></div></dl></div></div>
       <div class="preview-scene scene-art"><div class="preview-artworks"><img src="gallery/artworks/Do you remember that day.jpg" alt=""><img src="gallery/artworks/lady with umbrella.png" alt=""><img src="gallery/artworks/Pond and mountain.jpg" alt=""></div></div>
-      <div class="preview-scene scene-journal"><div class="preview-page"><span>Loose thoughts</span><i></i><i></i><i></i><i></i><small>notes from the margins</small></div></div>
-      <div class="preview-scene scene-projects"><div class="preview-projects" aria-hidden="true"><strong class="project-code">&lt;/&gt;</strong><span class="project-mark project-mark-one"></span><span class="project-mark project-mark-two"></span><span class="project-mark project-mark-three"></span><span class="project-line project-line-one"></span><span class="project-line project-line-two"></span><span class="project-node project-node-one"></span><span class="project-node project-node-two"></span></div></div>
+      <div class="preview-scene scene-journal"><div class="preview-page"><span class="preview-page-title">Loose thoughts</span><ul class="preview-entry-list"><li><span>Testing XML</span><span>12.01</span></li><li><span>Test 6 serious talk</span><span>12.01</span></li><li><span>First Journal Entry</span><span>12.01</span></li></ul></div></div>
+      <div class="preview-scene scene-projects"><div class="preview-projects" aria-hidden="true"><span class="terminal-dots"><i></i><i></i><i></i></span><img class="nasa-mark" src="gallery/icons/nasa-logo.svg" alt="NASA"><div class="terminal-output"><span class="terminal-muted">$ echo "brute forcing mainframe"</span><span><b class="terminal-prompt">$</b> echo "hacking mainframe"</span><span class="terminal-loading"><b>LOADING</b><span class="terminal-loading-track"><i class="terminal-loading-bar"></i></span><b class="terminal-loading-percent"></b></span><span class="terminal-accent">MAINFRAME HACKED <i class="terminal-cursor"></i></span></div></div></div>
     </div>
     <div class="nav-preview-caption"><strong class="nav-preview-title">Things I’ve built</strong><p class="nav-preview-description">Games, tools, and experiments in code.</p></div>
-  </aside>
+  </div>
 </nav>
 <main class="page-main">
   <header class="page-intro"><h1>Things I’ve built.</h1><p>Small browser games, tools, and experiments. I’m currently developing my skills in software testing and learning AI/ML with Python.</p></header>
-  <p class="project-intro-note">I’m interested in making digital things that are clear, useful, and enjoyable to use.</p>
-  <article class="workbench">
-    <div class="workbench-head"><h2>Type or Pop!</h2></div>
-    <p class="project-note">A quick typing and reflex game. Type the visible word before the pop or the timer gets ahead of you.</p>
-    <div class="project-actions">
-      <a class="game-play-button" href="https://JerinSirijaDev.github.io/type-or-pop/" target="_blank" rel="noopener noreferrer"><span class="game-play-icon" aria-hidden="true"></span><span>Play now</span></a>
-      <a class="project-repo-button" href="https://github.com/JerinSirijaDev/type-or-pop" target="_blank" rel="noopener noreferrer"><svg class="github-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.582 2 12.229c0 4.521 2.865 8.354 6.839 9.709.5.096.682-.221.682-.49 0-.242-.009-.883-.013-1.734-2.782.617-3.369-1.371-3.369-1.371-.454-1.178-1.11-1.491-1.11-1.491-.908-.636.069-.623.069-.623 1.003.072 1.531 1.052 1.531 1.052.892 1.56 2.341 1.109 2.91.848.091-.659.35-1.109.636-1.364-2.221-.258-4.556-1.14-4.556-5.074 0-1.121.39-2.036 1.03-2.754-.103-.258-.447-1.302.098-2.714 0 0 .84-.276 2.75 1.052A9.28 9.28 0 0 1 12 6.538c.85.004 1.705.116 2.504.34 1.909-1.328 2.747-1.052 2.747-1.052.547 1.412.203 2.456.1 2.714.641.718 1.028 1.633 1.028 2.754 0 3.944-2.339 4.812-4.566 5.066.359.316.678.94.678 1.895 0 1.368-.012 2.471-.012 2.807 0 .272.18.592.688.49A10.222 10.222 0 0 0 22 12.229C22 6.582 17.523 2 12 2Z"/></svg><span>View GitHub repository</span></a>
-    </div>
-  </article>
+  <article class="workbench"><div class="terminal-window-bar"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="terminal-window-title">~/projects/type-or-pop</span></div><div class="workbench-head"><h2>Type or Pop!</h2></div><p class="project-note">A quick typing and reflex game. Type the visible word before the pop or the timer gets ahead of you.</p><div class="project-actions"><a class="game-play-button" href="https://JerinSirijaDev.github.io/type-or-pop/" target="_blank" rel="noopener noreferrer"><span class="game-play-icon" aria-hidden="true"></span><span>Play now</span></a><a class="project-repo-button" href="https://github.com/JerinSirijaDev/type-or-pop" target="_blank" rel="noopener noreferrer"><svg class="github-icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.477 2 2 6.582 2 12.229c0 4.521 2.865 8.354 6.839 9.709.5.096.682-.221.682-.49 0-.242-.009-.883-.013-1.734-2.782.617-3.369-1.371-3.369-1.371-.454-1.178-1.11-1.491-1.11-1.491-.908-.636.069-.623.069-.623 1.003.072 1.531 1.052 1.531 1.052.892 1.56 2.341 1.109 2.91.848.091-.659.35-1.109.636-1.364-2.221-.258-4.556-1.14-4.556-5.074 0-1.121.39-2.036 1.03-2.754-.103-.258-.447-1.302.098-2.714 0 0 .84-.276 2.75 1.052A9.28 9.28 0 0 1 12 6.538c.85.004 1.705.116 2.504.34 1.909-1.328 2.747-1.052 2.747-1.052.547 1.412.203 2.456.1 2.714.641.718 1.028 1.633 1.028 2.754 0 3.944-2.339 4.812-4.566 5.066.359.316.678.94.678 1.895 0 1.368-.012 2.471-.012 2.807 0 .272.18.592.688.49A10.222 10.222 0 0 0 22 12.229C22 6.582 17.523 2 12 2Z"/></svg><span>View GitHub repository</span></a></div></article>
   <p class="projects-more">More projects are in progress.</p>
 </main>
 <footer class="site-footer"><div class="foot-row"><span>© 2026 · By reading this, you agree to give me all of your wealth.</span></div></footer>

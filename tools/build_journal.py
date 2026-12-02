@@ -144,14 +144,16 @@ def build_article(entry):
     )
     date_label = format_date(entry["date"])
     main_html = (
-        '<header class="page-intro">'
-        '<span class="page-kicker">The journal</span>'
-        f'<h1>{escape(entry["title"])}.</h1>'
-        f'<p>{escape(entry["summary"])}</p>'
-        '</header>'
         '<article class="journal-article">'
+        '<header class="article-header">'
         f'<span class="article-date">{escape(date_label)}</span>'
+        f'<h1>{escape(entry["title"])}.</h1>'
+        '</header>'
         f'<div class="entry-body">{article_html}</div>'
+        '<aside class="article-tldr">'
+        '<h2>TL;DR</h2>'
+        f'<p>{escape(entry["summary"])}</p>'
+        '</aside>'
         '</article>'
     )
 
@@ -169,6 +171,38 @@ def build_article(entry):
     page = page.replace('href="styles.css"', 'href="../../styles.css"')
     page = page.replace('src="script.js"', 'src="../../script.js"')
     output.write_text(page, encoding="utf-8")
+
+
+def preview_entry_markup(entries):
+    items = []
+    for entry in entries[:3]:
+        date_label = entry["date_object"].strftime("%m.%d")
+        items.append(
+            "<li>"
+            f'<span>{escape(entry["title"])}</span>'
+            f'<span>{escape(date_label)}</span>'
+            "</li>"
+        )
+    return '<ul class="preview-entry-list">' + "".join(items) + "</ul>"
+
+
+def build_preview_lists(entries):
+    pages = [ROOT / name for name in ("index.html", "about.html", "gallery.html", "journal.html", "projects.html")]
+    pages.extend(GENERATED_ENTRIES_DIR.glob("*.html"))
+    markup = preview_entry_markup(entries)
+
+    for page in pages:
+        if not page.exists():
+            continue
+        html = page.read_text(encoding="utf-8")
+        html = re.sub(
+            r'<ul class="preview-entry-list">.*?</ul>',
+            markup,
+            html,
+            count=1,
+            flags=re.DOTALL,
+        )
+        page.write_text(html, encoding="utf-8")
 
 
 def build_feed(entries):
@@ -228,6 +262,7 @@ def build_feed(entries):
 def main():
     entries = load_entries()
     build_journal(entries)
+    build_preview_lists(entries)
 
     expected_slugs = {entry["slug"] for entry in entries}
     GENERATED_ENTRIES_DIR.mkdir(parents=True, exist_ok=True)
